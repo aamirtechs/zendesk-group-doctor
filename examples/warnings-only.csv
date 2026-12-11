@@ -1,0 +1,4 @@
+group_id,group_name,description,agent_count,active_agent_count,open_ticket_count,default_group,private,agents,last_ticket_date,created_date,updated_date
+W-301,Idle queue,No tickets for months,2,2,4,true,false,Maya Chen;Omar Haddad,2026-05-01,2026-01-10,2026-05-01
+W-302,One person queue,Handled by a single agent,1,1,6,false,false,Maya Chen,2026-12-05,2026-02-01,2026-12-01
+W-303,Stale queue,Not updated in over a year,2,2,5,false,false,Omar Haddad;Lena Ortiz,2026-12-05,2026-03-01,2025-06-01

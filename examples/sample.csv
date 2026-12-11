@@ -1,0 +1,26 @@
+group_id,group_name,description,agent_count,active_agent_count,open_ticket_count,default_group,private,agents,last_ticket_date,created_date,updated_date
+G-101,Support Team,Handles general support tickets,5,5,42,false,false,Maya Chen;Priya Nair;Tom Reed;Sara Kim;James Park,2026-12-05,2026-01-10,2026-12-01
+G-102,Billing,Handles billing and refunds,4,4,18,false,false,Omar Haddad;Priya Nair;Tom Reed;Lena Ortiz,2026-12-04,2026-02-01,2026-11-28
+G-103,Empty group,A group with no agents at all,0,0,0,false,false,,2026-12-05,2026-03-01,2026-12-01
+G-104,No active agents,Agents on leave,2,0,5,false,false,Dana Cole;Ruth Hale,2026-12-03,2026-03-01,2026-12-01
+G-105,Idle group,Old queue no one opens,2,2,3,false,false,Chris Evans;Alex Rivera,2026-08-01,2026-01-10,2026-12-01
+G-106,One person show,Handled by a single agent,1,1,9,false,false,Maya Chen,2026-12-05,2026-04-01,2026-12-01
+G-107,support-team,Same name as Support Team with different separators,2,2,7,false,false,Priya Nair;Tom Reed,2026-12-05,2026-05-01,2026-12-01
+G-108,No description,,3,3,11,false,false,Priya Nair;Tom Reed;Lena Ortiz,2026-12-05,2026-05-01,2026-12-01
+G-109,Stale group,Not updated in over a year,2,2,6,false,false,Priya Nair;Tom Reed,2026-12-02,2026-01-10,2025-06-01
+G-110,Bad count group,Agent count is text,abc,2,4,false,false,Sara Kim;James Park,2026-12-01,2026-01-10,2026-12-01
+G-111,Future date group,Last ticket is in the future,2,2,8,false,false,Sara Kim;James Park,2027-01-15,2026-01-10,2026-12-01
+G-112,Bad date group,Last ticket date is not a date,2,2,8,false,false,Sara Kim;James Park,not a date,2026-01-10,2026-12-01
+G-101,Support Team Copy,Same id as Support Team,2,2,5,false,false,Dana Cole;Ruth Hale,2026-12-05,2026-06-01,2026-12-01
+G-114,Short row,only three fields
+G-115,,A group with no name,2,2,5,false,false,Dana Cole;Ruth Hale,2026-12-05,2026-06-01,2026-12-01
+G-116,Boundary idle exactly 90,Last ticket exactly 90 days ago,2,2,6,false,false,Nina Patel;Ben Carter,2026-09-07,2026-01-10,2026-12-01
+G-117,Boundary idle 91 days,Last ticket 91 days ago,2,2,6,false,false,Aisha Khan;Leo Martin,2026-09-06,2026-01-10,2026-12-01
+G-118,Boundary stale exactly 365,Updated exactly 365 days ago,2,2,6,false,false,Priya Nair;Ruth Hale,2026-12-05,2026-01-10,2025-12-06
+G-119,Boundary stale 366 days,Updated 366 days ago,2,2,6,false,false,Nina Patel;Aisha Khan,2026-12-05,2026-01-10,2025-12-05
+G-120,Two active agents,Passes the single agent boundary,2,2,6,false,false,Ben Carter;Leo Martin,2026-12-05,2026-01-10,2026-12-01
+G-121,Count mismatch group,Agent count says 3 but lists 2,3,2,6,false,false,Nina Patel;Ben Carter,2026-12-05,2026-01-10,2026-12-01
+G-122,Active exceeds total,More active agents than agents,2,3,6,false,false,Aisha Khan;Leo Martin,2026-12-05,2026-01-10,2026-12-01
+G-123,Never ticketed group,No last ticket date at all,2,2,0,false,false,Nina Patel;Ben Carter,,2026-01-10,2026-12-01
+G-124,Bad flag group,Default flag is not true or false,2,2,6,maybe,false,Aisha Khan;Leo Martin,2026-12-05,2026-01-10,2026-12-01
+G-125,Private group,Private group for VIP tickets,2,2,6,false,true,Nina Patel;Aisha Khan,2026-12-05,2026-01-10,2026-12-01

@@ -1,0 +1,6 @@
+group_id,group_name,description,agent_count,active_agent_count,open_ticket_count,default_group,private,agents,last_ticket_date,created_date,updated_date
+C-201,Support Team,Handles general support tickets,5,5,42,true,false,Maya Chen;Omar Haddad;Priya Nair;Tom Reed;Sara Kim,2026-12-05,2026-01-10,2026-12-01
+C-202,Billing,Handles billing and refunds,3,3,18,false,false,Omar Haddad;Lena Ortiz;James Park,2026-12-04,2026-02-01,2026-11-28
+C-203,Sales,Handles sales questions,2,2,9,false,false,Sara Kim;James Park,2026-12-03,2026-03-01,2026-12-01
+C-204,VIP support,Private group for VIP customers,2,2,14,false,true,Maya Chen;Dana Cole,2026-12-05,2026-04-01,2026-12-01
+C-205,Refunds,Handles refund requests,2,2,7,false,false,Ruth Hale;Chris Evans,2026-12-02,2026-01-20,2026-11-30

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zendesk-group-doctor"
+version = "1.0.0"
+description = "Audit a Zendesk groups CSV export for dead, idle, duplicated, and single-agent groups"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[project.scripts]
+zendesk-group-doctor = "zendesk_group_doctor:main_entry"
+
+[tool.setuptools]
+py-modules = ["zendesk_group_doctor"]
