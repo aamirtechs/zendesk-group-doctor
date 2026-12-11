@@ -225,7 +225,7 @@ ERROR [agent-in-no-group] agents: agent 'Sam Ortiz' is in the agents file but in
 WARNING [agent-in-many-groups] G-101: agent 'Priya Nair' is in 6 groups (G-101, G-102, G-107, G-108, G-109, G-118), more than the limit of 5, so the agent is spread too thin
 ERROR [no-default-group] groups: no group is marked as the default group, so new tickets have no default group to land in
 
-Groups: 23, default: 0, private: 1, findings: 23, errors: 15, warnings: 8
+Groups: 23, default: 0, private: 1, findings: 23, errors: 15, warnings: 8, busiest group: G-101 (Support Team) with 42 open tickets
 Zero agents: 1, no active agents: 1, idle: 2, never ticketed: 1, single active agent: 1, duplicate names: 1, no description: 1, no default group: 1, agents in no group: 1, agents in many groups: 1, stale: 2, unknown agents: 1
 
 Per-group health table (riskiest first):
@@ -299,7 +299,7 @@ python3 zendesk_group_doctor.py examples/sample.csv --agents-file examples/agent
 On `examples/clean.csv`, five clean groups, it exits 0:
 
 ```
-Groups: 5, default: 1, private: 1, findings: 0, errors: 0, warnings: 0
+Groups: 5, default: 1, private: 1, findings: 0, errors: 0, warnings: 0, busiest group: C-201 (Support Team) with 42 open tickets
 Zero agents: 0, no active agents: 0, idle: 0, never ticketed: 0, single active agent: 0, duplicate names: 0, no description: 0, no default group: 0, agents in no group: 0, agents in many groups: 0, stale: 0, unknown agents: 0
 
 Per-group health table (riskiest first):
@@ -341,7 +341,7 @@ WARNING [idle-group] W-301: group had its last ticket 2026-05-01, more than 90 d
 WARNING [single-active-agent] W-302: group has exactly 1 active agent, so that agent is a single point of failure
 WARNING [stale-group] W-303: group was last updated 2025-06-01, more than 365 days before the audit date
 
-Groups: 3, default: 1, private: 0, findings: 3, errors: 0, warnings: 3
+Groups: 3, default: 1, private: 0, findings: 3, errors: 0, warnings: 3, busiest group: W-302 (One person queue) with 6 open tickets
 Zero agents: 0, no active agents: 0, idle: 1, never ticketed: 0, single active agent: 1, duplicate names: 0, no description: 0, no default group: 0, agents in no group: 0, agents in many groups: 0, stale: 1, unknown agents: 0
 
 Per-group health table (riskiest first):
