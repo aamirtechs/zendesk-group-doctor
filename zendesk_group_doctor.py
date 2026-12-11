@@ -427,6 +427,8 @@ def _parse_reader(reader, source, as_of):
                       last_ticket_column is not None,
                   "has_default_column":
                       default_column is not None,
+                  "has_agents_column":
+                      agents_column is not None,
                   "line": line_number}
         for column, key, label in (
                 (last_ticket_column, "last_ticket_date",
@@ -557,6 +559,15 @@ def audit(groups, as_of, idle_days=DEFAULT_IDLE_DAYS,
                 "names, so the export disagrees with itself"
                 % (group["agent_count"],
                    len(group["agents"])), line=group["line"]))
+        if (group["has_agents_column"]
+                and group["agent_count"] is not None
+                and group["agent_count"] > 0
+                and not group["agents"]):
+            findings.append(Finding(
+                group_id, "no-agents-list", "warning",
+                "group has %d agent(s) but the agents list is empty, "
+                "so the export cannot say who the agents are"
+                % group["agent_count"], line=group["line"]))
         if group["agent_count"] is not None \
                 and group["active_agent_count"] is not None \
                 and group["active_agent_count"] \

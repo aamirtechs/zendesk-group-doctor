@@ -138,6 +138,12 @@ misconfigured, or badly recorded group:
 * `agent-count-mismatch`: the agent count disagrees with
   the number of names in the agents list, so the export
   disagrees with itself.
+* `no-agents-list`: the group has at least one agent but
+  the agents list is empty, so the export cannot say
+  who the agents are. Fires only when the agents column
+  is present in the export; skipped when there is no
+  agents column at all, and when the group has zero agents
+  (an empty list is correct there).
 * `active-agents-exceed-total`: the active agent count is
   above the total agent count, so the counts cannot
   both be right.
