@@ -721,9 +721,33 @@ class TestSummaryAndOutput(unittest.TestCase):
         summary = doctor.summarize(groups, findings, AS_OF)
         report = doctor.render_text(groups, findings, summary)
         self.assertIn("Groups: 1, default: 1, private: 0, "
-                      "findings: 0, errors: 0, warnings: 0",
+                      "findings: 0, errors: 0, warnings: 0, "
+                      "busiest group: G-1 (Test group) with 5 "
+                      "open tickets",
                       report)
         self.assertIn("All groups clean.", report)
+
+    def test_summary_line_busiest_group_present_and_absent(self):
+        text = make_csv([row(group_id="G-101",
+                             group_name="Support Team",
+                             open_ticket_count="42")])
+        groups, findings = run_csv(text)
+        summary = doctor.summarize(groups, findings, AS_OF)
+        report = doctor.render_text(groups, findings, summary)
+        self.assertIn("Groups: 1, default: 1, private: 0, "
+                      "findings: 0, errors: 0, warnings: 0, "
+                      "busiest group: G-101 (Support Team) with "
+                      "42 open tickets",
+                      report)
+
+        text = make_csv([row(open_ticket_count="")])
+        groups, findings = run_csv(text)
+        summary = doctor.summarize(groups, findings, AS_OF)
+        report = doctor.render_text(groups, findings, summary)
+        self.assertIn("Groups: 1, default: 1, private: 0, "
+                      "findings: 0, errors: 0, warnings: 0\n",
+                      report)
+        self.assertNotIn("busiest group:", report)
 
     def test_json_output(self):
         text = make_csv([row(agent_count="0",

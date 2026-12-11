@@ -783,11 +783,17 @@ def render_text(groups, findings, summary):
     """Render the text report."""
     lines = [str(item) for item in findings]
     lines.append("")
-    lines.append("Groups: %(groups)d, default: "
-                 "%(default_groups)d, private: "
-                 "%(private_groups)d, findings: %(findings)d, "
-                 "errors: %(errors)d, warnings: %(warnings)d"
-                 % summary)
+    summary_line = ("Groups: %(groups)d, default: "
+                     "%(default_groups)d, private: "
+                     "%(private_groups)d, findings: %(findings)d, "
+                     "errors: %(errors)d, warnings: %(warnings)d"
+                     % summary)
+    busiest = summary["busiest_group"]
+    if busiest is not None:
+        summary_line += (", busiest group: %(group)s (%(name)s) "
+                         "with %(open_ticket_count)d open tickets"
+                         % busiest)
+    lines.append(summary_line)
     lines.append("Zero agents: %(zero_agents)d, no active "
                  "agents: %(no_active_agents)d, idle: %(idle)d, "
                  "never ticketed: %(never_ticketed)d, single "
