@@ -559,7 +559,7 @@ def audit(groups, as_of, idle_days=DEFAULT_IDLE_DAYS,
                 "names, so the export disagrees with itself"
                 % (group["agent_count"],
                    len(group["agents"])), line=group["line"]))
-        if (group["has_agents_column"]
+        if (group.get("has_agents_column", False)
                 and group["agent_count"] is not None
                 and group["agent_count"] > 0
                 and not group["agents"]):
