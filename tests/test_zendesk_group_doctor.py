@@ -356,6 +356,43 @@ class TestAgentChecks(unittest.TestCase):
         self.assertEqual(checks(findings, "agent-count-mismatch"),
                          [])
 
+    def test_no_agents_list_warns_when_count_positive_and_empty(self):
+        text = make_csv([row(agent_count="2", agents="")])
+        _groups, findings = run_csv(text)
+        bad = checks(findings, "no-agents-list")
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0].group, "G-1")
+        self.assertEqual(bad[0].severity, "warning")
+        self.assertEqual(checks(findings, "agent-count-mismatch"),
+                         [])
+
+    def test_no_agents_list_skipped_for_zero_agents(self):
+        text = make_csv([row(agent_count="0",
+                             active_agent_count="0",
+                             open_ticket_count="0", agents="")])
+        _groups, findings = run_csv(text)
+        self.assertEqual(checks(findings, "no-agents-list"), [])
+
+    def test_no_agents_list_skipped_without_agents_column(self):
+        header = ("group_id,group_name,description,agent_count,"
+                  "active_agent_count,open_ticket_count,"
+                  "default_group,private,last_ticket_date,"
+                  "created_date,updated_date")
+        text = (header + "\n"
+                "G-1,Test group,A test group,2,2,5,true,false,"
+                "2026-12-05,2026-01-10,2026-12-01\n")
+        _groups, findings = run_csv(text)
+        self.assertEqual(checks(findings, "no-agents-list"), [])
+        self.assertEqual(checks(findings, "agent-count-mismatch"),
+                         [])
+
+    def test_no_agents_list_skipped_when_flag_missing(self):
+        text = make_csv([row(agent_count="2", agents="")])
+        groups, _findings = doctor.parse_csv_text(text, AS_OF)
+        del groups[0]["has_agents_column"]
+        findings = doctor.audit(groups, AS_OF)
+        self.assertEqual(checks(findings, "no-agents-list"), [])
+
     def test_active_agents_exceed_total(self):
         text = make_csv([row(agent_count="2",
                              active_agent_count="3")])

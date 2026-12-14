@@ -138,6 +138,12 @@ misconfigured, or badly recorded group:
 * `agent-count-mismatch`: the agent count disagrees with
   the number of names in the agents list, so the export
   disagrees with itself.
+* `no-agents-list`: the group has at least one agent but
+  the agents list is empty, so the export cannot say
+  who the agents are. Fires only when the agents column
+  is present in the export; skipped when there is no
+  agents column at all, and when the group has zero agents
+  (an empty list is correct there).
 * `active-agents-exceed-total`: the active agent count is
   above the total agent count, so the counts cannot
   both be right.
@@ -525,14 +531,14 @@ run looks like this:
 python3 -m unittest discover -s tests -v
 ```
 
-101 tests, all passing: timestamp, count, flag,
+105 tests, all passing: timestamp, count, flag,
 semicolon-list, and group name parsing, header aliases
 and BOM handling, duplicate group ids, malformed rows,
 empty names, invalid and future timestamps, invalid
 counts, invalid flags, zero-agent and no-active-agent
 groups, single-active-agent boundaries including the
-exactly 1 and exactly 2 cases, agent-count mismatch
-and active-exceeds-total checks, idle boundaries at
+exactly 1 and exactly 2 cases, agent-count mismatch,
+no-agents-list, and active-exceeds-total checks, idle boundaries at
 exactly 90 and 91 days, never-ticketed including the
 invalid-date and missing-column cases, stale boundaries
 at exactly 365 and 366 days, duplicate group names
@@ -547,7 +553,7 @@ and attribution by source line, text and JSON output,
 `--check` and `--strict` exit codes, stdin input,
 `--out` file output, and bad flag values, plus
 end-to-end runs of all three example files and the
-boundary rows in the sample. The same 101 tests pass
+boundary rows in the sample. The same 105 tests pass
 under pytest.
 
 ## License
