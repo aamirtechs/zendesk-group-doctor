@@ -483,6 +483,7 @@ function parseGroups(text, asOf) {
       lastTicketBlank: false,
       hasLastTicketColumn: lastTicketColumn !== null,
       hasDefaultColumn: defaultColumn !== null,
+      hasAgentsColumn: agentsColumn !== null,
       line: lineNumber
     };
     var dateCols = [
@@ -562,6 +563,13 @@ function audit(groups, asOf, idleDays, staleDays, maxGroups, agents) {
       findings.push(Finding(groupId, "agent-count-mismatch", "error",
         "agent_count is " + group.agentCount.toString() + " but the agents list has " +
         group.agents.length + " names, so the export disagrees with itself", group.line));
+    }
+    if (group.hasAgentsColumn && group.agentCount !== null &&
+        group.agentCount > 0n && group.agents.length === 0) {
+      findings.push(Finding(groupId, "no-agents-list", "warning",
+        "group has " + group.agentCount.toString() +
+        " agent(s) but the agents list is empty, " +
+        "so the export cannot say who the agents are", group.line));
     }
     if (group.agentCount !== null && group.activeAgentCount !== null &&
         group.activeAgentCount > group.agentCount) {
